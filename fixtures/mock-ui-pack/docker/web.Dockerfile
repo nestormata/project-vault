@@ -11,7 +11,7 @@
 # of image CVEs, so they are removed from the runtime node_modules.
 #
 # node:24-alpine, pinned by digest like PV's images (Sonar S8431: a digest alone fixes the image).
-FROM node@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS builder
+FROM node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS builder
 
 WORKDIR /app
 
@@ -34,7 +34,7 @@ RUN npm prune --omit=dev --ignore-scripts --loglevel=error \
       node_modules/binaryen node_modules/oxc-minify node_modules/@oxc-minify \
       node_modules/@bytecodealliance node_modules/@inlang/sdk
 
-FROM node@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS runner
+FROM node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS runner
 
 # npm/npx are never invoked at runtime (CMD runs node directly).
 RUN apk add --no-cache curl \
